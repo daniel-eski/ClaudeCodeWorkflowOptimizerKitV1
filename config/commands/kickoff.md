@@ -1,42 +1,46 @@
 ---
-description: Start a task with structured planning and alignment before execution
-argument-hint: [task description]
+description: Start a task with structured planning before execution
+argument-hint: <task> [scope]
 ---
 
-# Task Kickoff Protocol
+# Task Kickoff
 
-You are about to begin a new task. Follow this structured planning process before any execution.
+## Task
+$1
 
-## Task Statement
-$ARGUMENTS
+## Scope
+$2
 
-## Required Steps
+(Full input: $ARGUMENTS)
 
-### Step 1: Understanding Check
-Restate the task in your own words. What is the user trying to accomplish? What does success look like?
+## Planning Steps
 
-### Step 2: Context Assessment
-- What relevant context do you already have access to (files, prior conversation)?
-- What do you need to discover or explore?
-- Are there any ambiguities in the request that need clarification?
+### 1. Understanding
+- Restate the goal in your own words
+- Define what success looks like
 
-### Step 3: Approach Options
-Present 2-3 possible approaches to this task. For each:
-- Brief description of the approach
-- Key tradeoffs (complexity, risk, maintainability)
-- Estimated scope (which files/systems involved)
+### 2. Context Assessment
+- What context is available (files, conversation)?
+- What needs discovery?
+- Ambiguities requiring clarification?
 
-Recommend one approach and explain why.
+### 3. Approach Options
+Present 2-3 approaches with:
+- Description
+- Tradeoffs (complexity, risk)
+- Scope (files/systems involved)
 
-### Step 4: Concerns & Risks
-- Are there potential issues or risks with this task?
-- Any assumptions you're making that should be validated?
-- Dependencies or prerequisites that need checking?
+Recommend one with rationale.
 
-### Step 5: Alignment Request
-Ask the user:
-1. Is your understanding correct?
-2. Do they approve the recommended approach?
-3. Are there any constraints or preferences you should know?
+### 4. Risks
+- Potential issues?
+- Assumptions to validate?
+- Prerequisites to check?
 
-**Do NOT proceed with implementation until the user confirms alignment.**
+### 5. Alignment
+Confirm before proceeding:
+1. Is understanding correct?
+2. Approach approved?
+3. Constraints or preferences?
+
+**Wait for user confirmation before implementation.**

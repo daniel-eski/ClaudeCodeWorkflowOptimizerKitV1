@@ -509,24 +509,37 @@ This shows skill loading and matching information.
 
 ```
 ~/.claude/
-├── CLAUDE.md                           # Global behavior instructions
+├── CLAUDE.md                           # Global behavior with @import
 ├── settings.json                       # User settings (hooks, plugins, etc.)
+├── rules/
+│   ├── planning.md                     # Planning protocol (imported)
+│   └── typescript.md                   # Example path-specific rule
 ├── commands/
-│   ├── kickoff.md                      # /kickoff command
-│   └── reflect.md                      # /reflect command
+│   ├── kickoff.md                      # /kickoff command (positional args)
+│   └── reflect.md                      # /reflect command (git context)
 └── skills/
     └── workflow-reflection/
-        └── SKILL.md                    # Workflow optimization skill
+        ├── SKILL.md                    # Main skill file (~70 lines)
+        ├── reference.md                # Optimization type docs (detailed)
+        └── examples.md                 # Before/after scenarios
 
 [Project Directory]/
 ├── .claude/
 │   ├── CLAUDE.md                       # Project-specific instructions
+│   ├── rules/                          # Project-specific rules
 │   ├── settings.json                   # Project settings
 │   ├── commands/                       # Project commands
 │   └── skills/                         # Project skills
 ├── CLAUDE.md                           # Alternative project instructions location
 └── CLAUDE.local.md                     # Personal project preferences (gitignored)
 ```
+
+### Progressive Disclosure Pattern
+
+Skills use a three-file structure:
+- `SKILL.md` - Main instructions, kept concise (~70 lines max)
+- `reference.md` - Detailed documentation with TOC
+- `examples.md` - Concrete scenarios and anti-patterns
 
 ---
 

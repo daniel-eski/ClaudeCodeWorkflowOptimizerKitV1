@@ -1,28 +1,28 @@
 ---
 description: Reflect on completed work and suggest workflow optimizations
-argument-hint: [optional: specific aspect to focus on]
+argument-hint: [optional: focus area]
+allowed-tools: Bash(git status:*), Bash(git diff --stat:*)
 ---
 
 # Workflow Reflection Request
 
-Analyze the work we just completed and suggest optimizations for future similar tasks.
+## Session Context
+Working tree: !`git status --short 2>/dev/null | head -10 || echo "Not a git repo"`
+Recent changes: !`git diff --stat HEAD~3 2>/dev/null | tail -5 || echo "No recent commits"`
 
 ## Focus Area
 $ARGUMENTS
 
-## Instructions
+## Analysis Required
 
-If a focus area was provided, concentrate your analysis there. Otherwise, provide a comprehensive reflection covering:
+1. **Summary** - What was accomplished
+2. **What worked** - Patterns to preserve
+3. **Friction points** - What slowed progress or needed correction
+4. **Recommendations** - Claude Code optimizations:
+   - CLAUDE.md: Missing context/conventions
+   - Commands: Repeated prompt patterns
+   - Skills: Domain expertise that should auto-invoke
+   - Hooks: Automated validation checks
 
-1. **What we accomplished** - Summarize the task and outcome
-2. **What worked well** - Effective patterns worth preserving
-3. **Friction points** - What slowed us down or required correction
-4. **Optimization opportunities** - Specific Claude Code configurations that would help:
-   - CLAUDE.md additions for project/personal instructions
-   - Custom slash commands for repeated prompts
-   - Skills for domain knowledge that should auto-invoke
-   - Hooks for automated checks
-
-For each optimization, provide the exact file content needed to implement it.
-
-Prioritize recommendations by impact-to-effort ratio.
+Provide copy-ready implementation for each recommendation.
+Prioritize by impact-to-effort ratio.

@@ -1,115 +1,71 @@
 ---
 name: workflow-reflection
-description: Analyzes completed work to suggest Claude Code workflow optimizations. Use when reflecting on what we did, improving workflows, optimizing for next time, or when asked how to make similar tasks faster or better.
+description: >
+  Analyzes completed work sessions and generates Claude Code workflow optimizations.
+  Identifies friction points, missing context, and repeated patterns. Produces
+  actionable recommendations for CLAUDE.md additions, custom commands, skills,
+  and automation hooks. Activates when discussing session retrospectives,
+  workflow improvements, capturing learnings, or optimizing future similar tasks.
+allowed-tools: Read, Glob, Grep
 ---
 
-# Workflow Reflection & Optimization
+# Workflow Reflection
 
-When invoked, analyze the current session's work to identify optimization opportunities.
+Analyze the current session to identify optimization opportunities and generate actionable recommendations.
 
-## Analysis Framework
+## Instructions
 
-### 1. Session Retrospective
-Review what was accomplished:
-- What was the main task or goal?
-- What files were read, modified, or created?
+### Step 1: Session Retrospective
+- What was the main task and outcome?
+- Which files were touched (read, modified, created)?
 - What tools and approaches were used?
 - How many iterations or corrections were needed?
 
-### 2. Efficiency Analysis
-Identify friction points:
-- What information did I lack that slowed progress?
-- What was repetitive or could be automated?
-- Where did I make assumptions that had to be corrected?
-- What patterns emerged that could be codified?
+### Step 2: Identify Friction Points
+- Missing context or documentation that slowed progress
+- Repetitive actions that could be automated
+- Incorrect assumptions requiring correction
+- Patterns not discoverable from codebase
 
-### 3. Context Gaps
-What would have helped:
-- Missing documentation or conventions?
-- Patterns that weren't discoverable from the codebase?
-- External knowledge that had to be searched for?
-- Project-specific rules or preferences?
+### Step 3: Generate Recommendations
+For each identified issue, produce a specific optimization:
+- **Type**: CLAUDE.md | Command | Skill | Hook
+- **Scope**: User-level (`~/.claude/`) or Project-level (`.claude/`)
+- **Rationale**: How it addresses the friction
+- **Implementation**: Complete, copy-ready file content
 
-### 4. Optimization Recommendations
-
-For each recommendation, provide:
-- **What**: Specific optimization
-- **Why**: How it addresses identified friction
-- **Implementation**: Exact file content to create/modify
-
-#### Recommendation Categories
-
-**CLAUDE.md Additions** - For persistent project/user instructions:
-```markdown
-# Example addition to CLAUDE.md
-## [Section Name]
-[Specific instructions discovered from this session]
-```
-
-**Custom Slash Commands** - For repeated prompt patterns:
-```markdown
-# ~/.claude/commands/[name].md or .claude/commands/[name].md
----
-description: [What this command does]
----
-[Prompt content with $ARGUMENTS placeholder if needed]
-```
-
-**Custom Skills** - For domain knowledge that should auto-invoke:
-```markdown
-# ~/.claude/skills/[name]/SKILL.md or .claude/skills/[name]/SKILL.md
----
-name: [skill-name]
-description: [When Claude should use this - include trigger phrases]
----
-[Instructions and knowledge]
-```
-
-**Hooks** - For automated checks or transformations:
-```json
-// Add to .claude/settings.json
-{
-  "hooks": {
-    "[EventName]": [{
-      "matcher": "[pattern]",
-      "hooks": [{"type": "command", "command": "[script]"}]
-    }]
-  }
-}
-```
+See [reference.md](reference.md) for detailed documentation of each optimization type.
+See [examples.md](examples.md) for concrete recommendation examples.
 
 ## Output Format
 
-Structure your reflection as:
-
+```
 ### Session Summary
-[Brief description of what was accomplished]
+[1-2 sentences: what was accomplished]
 
 ### What Worked Well
-- [Effective approaches worth preserving]
+- [Effective approaches to preserve]
 
-### Friction Points Identified
-- [Specific inefficiencies or blockers]
+### Friction Points
+- [Specific inefficiencies encountered]
 
 ### Recommended Optimizations
 
-#### 1. [Optimization Name]
+#### 1. [Name]
 - **Type**: [CLAUDE.md | Command | Skill | Hook]
 - **Scope**: [User-level | Project-level]
 - **Rationale**: [Why this helps]
 - **Implementation**:
+\`\`\`
+[Complete file content]
+\`\`\`
+
+### Priority Order
+[Rank by impact/effort ratio]
 ```
-[Exact file content to create]
-```
 
-#### 2. [Next optimization...]
-
-### Implementation Priority
-[Order recommendations by impact/effort ratio]
-
-## Important Notes
-
-- Focus on optimizations with clear, repeatable value
+## Best Practices
+- Only recommend optimizations with clear, repeatable value
 - Prefer simple solutions over elaborate configurations
-- Consider whether optimizations should be user-level (personal) or project-level (team-shared)
-- Only suggest hooks for genuinely automatable checks, not general guidance
+- Consider user-level (personal) vs project-level (team-shared) scope
+- Only suggest hooks for genuinely automatable checks

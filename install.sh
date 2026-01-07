@@ -77,15 +77,38 @@ echo ""
 install_file \
     "$CONFIG_DIR/CLAUDE.md" \
     "$CLAUDE_DIR/CLAUDE.md" \
-    "CLAUDE.md (foundational behavior instructions)"
+    "CLAUDE.md (foundational behavior with @import)"
 
 echo ""
 
-# Install workflow-reflection skill
+# Install rules
+install_file \
+    "$CONFIG_DIR/rules/planning.md" \
+    "$CLAUDE_DIR/rules/planning.md" \
+    "rules/planning.md (planning protocol)"
+
+install_file \
+    "$CONFIG_DIR/rules/typescript.md" \
+    "$CLAUDE_DIR/rules/typescript.md" \
+    "rules/typescript.md (path-specific example)"
+
+echo ""
+
+# Install workflow-reflection skill (3 files)
 install_file \
     "$CONFIG_DIR/skills/workflow-reflection/SKILL.md" \
     "$CLAUDE_DIR/skills/workflow-reflection/SKILL.md" \
-    "workflow-reflection skill"
+    "workflow-reflection/SKILL.md (main skill)"
+
+install_file \
+    "$CONFIG_DIR/skills/workflow-reflection/reference.md" \
+    "$CLAUDE_DIR/skills/workflow-reflection/reference.md" \
+    "workflow-reflection/reference.md (detailed docs)"
+
+install_file \
+    "$CONFIG_DIR/skills/workflow-reflection/examples.md" \
+    "$CLAUDE_DIR/skills/workflow-reflection/examples.md" \
+    "workflow-reflection/examples.md (scenarios)"
 
 echo ""
 
@@ -93,7 +116,7 @@ echo ""
 install_file \
     "$CONFIG_DIR/commands/kickoff.md" \
     "$CLAUDE_DIR/commands/kickoff.md" \
-    "/kickoff command"
+    "/kickoff command (positional args)"
 
 echo ""
 
@@ -101,7 +124,7 @@ echo ""
 install_file \
     "$CONFIG_DIR/commands/reflect.md" \
     "$CLAUDE_DIR/commands/reflect.md" \
-    "/reflect command"
+    "/reflect command (git context)"
 
 echo ""
 echo -e "${GREEN}╔════════════════════════════════════════════════════════════╗${NC}"
@@ -121,7 +144,11 @@ echo "  /reflect         - Analyze completed work for optimizations"
 echo ""
 echo -e "${BLUE}Installed files:${NC}"
 echo "  ~/.claude/CLAUDE.md"
+echo "  ~/.claude/rules/planning.md"
+echo "  ~/.claude/rules/typescript.md"
 echo "  ~/.claude/skills/workflow-reflection/SKILL.md"
+echo "  ~/.claude/skills/workflow-reflection/reference.md"
+echo "  ~/.claude/skills/workflow-reflection/examples.md"
 echo "  ~/.claude/commands/kickoff.md"
 echo "  ~/.claude/commands/reflect.md"
 echo ""

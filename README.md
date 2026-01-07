@@ -63,8 +63,9 @@ Claude: Let me make sure I understand. You want to improve the authentication sy
 
 | Component | File | Purpose |
 |-----------|------|---------|
-| **CLAUDE.md** | `config/CLAUDE.md` | Core behavioral instructions (always loaded) |
-| **workflow-reflection skill** | `config/skills/workflow-reflection/SKILL.md` | Post-task optimization analysis |
+| **CLAUDE.md** | `config/CLAUDE.md` | Core behavioral instructions with @import |
+| **Modular rules** | `config/rules/*.md` | Path-specific and topic-specific rules |
+| **workflow-reflection skill** | `config/skills/workflow-reflection/` | Post-task optimization analysis (3 files) |
 | **/kickoff command** | `config/commands/kickoff.md` | Explicit structured planning |
 | **/reflect command** | `config/commands/reflect.md` | Explicit reflection trigger |
 
@@ -88,12 +89,13 @@ Then restart Claude Code.
 # Create directories
 mkdir -p ~/.claude/skills/workflow-reflection
 mkdir -p ~/.claude/commands
+mkdir -p ~/.claude/rules
 
 # Copy files
 cp config/CLAUDE.md ~/.claude/CLAUDE.md
-cp config/skills/workflow-reflection/SKILL.md ~/.claude/skills/workflow-reflection/SKILL.md
-cp config/commands/kickoff.md ~/.claude/commands/kickoff.md
-cp config/commands/reflect.md ~/.claude/commands/reflect.md
+cp config/rules/*.md ~/.claude/rules/
+cp config/skills/workflow-reflection/*.md ~/.claude/skills/workflow-reflection/
+cp config/commands/*.md ~/.claude/commands/
 ```
 
 Then restart Claude Code.
@@ -292,19 +294,41 @@ workflow-optimization-kit/
 ├── README.md                          # This file
 ├── install.sh                         # Automated installation script
 ├── config/
-│   ├── CLAUDE.md                      # Foundational behavior instructions
+│   ├── CLAUDE.md                      # Foundational behavior with @import
+│   ├── rules/
+│   │   ├── planning.md                # Planning protocol (imported by CLAUDE.md)
+│   │   └── typescript.md              # Example path-specific rule
 │   ├── commands/
-│   │   ├── kickoff.md                 # /kickoff command
-│   │   └── reflect.md                 # /reflect command
+│   │   ├── kickoff.md                 # /kickoff command (positional args)
+│   │   └── reflect.md                 # /reflect command (git context)
 │   └── skills/
 │       └── workflow-reflection/
-│           └── SKILL.md               # Workflow reflection skill
+│           ├── SKILL.md               # Main skill (third-person, allowed-tools)
+│           ├── reference.md           # Optimization type documentation
+│           └── examples.md            # Concrete before/after scenarios
 ├── docs/
 │   └── TECHNICAL_REFERENCE.md         # Detailed reference & verification tests
 └── examples/
     ├── project-claude-md.md           # Example project-specific CLAUDE.md
     └── custom-command-template.md     # Template for custom commands
 ```
+
+---
+
+## Best Practices Applied
+
+This kit follows Claude Code best practices from official documentation:
+
+| Practice | Implementation |
+|----------|----------------|
+| **Third-person skill descriptions** | "Analyzes completed work..." not "Use when..." |
+| **Progressive disclosure** | SKILL.md ~70 lines, details in reference.md/examples.md |
+| **allowed-tools restrictions** | Skills limited to Read, Glob, Grep |
+| **Structured bullets** | CLAUDE.md uses bullets not prose paragraphs |
+| **@import syntax** | Modular rules imported into CLAUDE.md |
+| **Path-specific rules** | `rules/typescript.md` with `paths:` frontmatter |
+| **Git context capture** | `/reflect` uses `!git status` for session context |
+| **Positional arguments** | `/kickoff` supports `$1` and `$2` for structured input |
 
 ---
 
